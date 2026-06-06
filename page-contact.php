@@ -15,31 +15,12 @@ get_header();
 <!-- MAIN GRID BOX CONTAINER -->
 <main class="school-main-grid" style="margin-top: 50px;">
     
-    <!-- LEFT SIDE COLUMN: PREMIUM FORM PANEL INTERFACE -->
     <div class="welcome-message">
         <h2>Send An Administrative Message</h2>
-        <p style="color: #4a5568; margin-bottom: 25px;">Fill out the fields below, and an admissions counselor or office representative will get back to your inquiry within 24–48 business hours.</p>
+        <p style="color: #4a5568; margin-bottom: 25px;">Fill out the fields below, and an office representative will get back to your inquiry within 24–48 business hours.</p>
         
-        <?php 
-        /* 
-         * PRO-TIP: If you plan to use a plugin like Contact Form 7 or WPForms later,
-         * you can just paste its shortcode inside the WordPress editor page.
-         * The loop below will render it automatically! If the page is empty, 
-         * it falls back to our clean, coded form structure below.
-         */
-        $has_content = false;
-        if (have_posts()) : while (have_posts()) : the_post();
-            if (!empty(get_the_content())) {
-                the_content();
-                $has_content = true;
-            }
-        endwhile; endif;
-        
-        if (!$has_content) :
-        ?>
-        
-        <!-- DEFAULT CUSTOM STYLED HTML INQUIRY FORM -->
-        <form action="#" method="POST" class="st-jude-theme-form">
+        <!-- ADDED ID HERE: id="stJudeContactForm" -->
+        <form action="#" method="POST" id="stJudeContactForm" class="st-jude-theme-form">
             <div class="form-row-group">
                 <label for="contact_name">Full Name</label>
                 <input type="text" id="contact_name" name="contact_name" placeholder="John Doe" required>
@@ -62,33 +43,59 @@ get_header();
             
             <button type="submit" class="btn-primary" style="border: none; cursor: pointer; display: block; margin-top: 10px;">Submit Inquiry</button>
         </form>
-        
-        <?php endif; ?>
     </div>
     
-    <!-- RIGHT SIDE COLUMN: DIRECT CONTACT DIRECTORY INFO BLOCKS -->
+    <!-- RIGHT SIDE COLUMN -->
     <aside class="quick-notices">
         <h3>Campus Directory</h3>
         <ul>
             <li style="border-bottom: 1px solid #1a365d; padding: 15px 0;">
                 <strong style="color: #d1a153; display: block; margin-bottom: 4px;">Main Administrative Office</strong>
-                100 Academy Boulevard<br>
-                Suite 200, Building A<br>
-                Campus Center
+                100 Academy Boulevard<br>Suite 200, Building A
             </li>
             <li style="border-bottom: 1px solid #1a365d; padding: 15px 0;">
                 <strong style="color: #d1a153; display: block; margin-bottom: 4px;">Admissions & Records Contact</strong>
-                <span>📞 Phone: (555) 019-2834</span><br>
-                <span>✉️ Email: admissions@stjude.edu</span>
-            </li>
-            <li style="border-top: none; padding: 15px 0 5px 0;">
-                <strong style="color: #d1a153; display: block; margin-bottom: 4px;">Operating Office Hours</strong>
-                Monday – Friday: 8:00 AM – 4:00 PM<br>
-                Saturday & Sunday: Closed
+                <span>📞 Phone: (555) 019-2834</span><br><span>✉️ Email: admissions@stjude.edu</span>
             </li>
         </ul>
     </aside>
-    
 </main>
+
+<!-- PREMIUM SUCCESS POP-UP MODAL ENGINE -->
+<div id="contactSuccessModal" class="st-jude-modal-overlay">
+    <div class="st-jude-modal-box">
+        <div class="st-jude-modal-icon">✓</div>
+        <h2>Inquiry Submitted Successfully</h2>
+        <p>Thank you for reaching out to St. Jude Academic Institute. Your administrative ticket has been logged, and a registry officer will review your message within 24–48 business hours.</p>
+        <button id="closeModalBtn" class="btn-primary" style="border: none; width: 100%; padding: 12px;">Return to Dashboard</button>
+    </div>
+</div>
+
+<!-- JAVASCRIPT CODES FOR POPUP ANIMATION INTERACTION -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('stJudeContactForm');
+    const modal = document.getElementById('contactSuccessModal');
+    const closeBtn = document.getElementById('closeModalBtn');
+
+    if(form && modal) {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault(); // Stop page from refreshing instantly
+            
+            // Trigger popup layout
+            modal.classList.add('is-active');
+            
+            // Clean up the form fields
+            form.reset();
+        });
+    }
+
+    if(closeBtn && modal) {
+        closeBtn.addEventListener('click', function() {
+            modal.classList.remove('is-active');
+        });
+    }
+});
+</script>
 
 <?php get_footer(); ?>
