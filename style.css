@@ -1,0 +1,249 @@
+/* ==========================================================================
+   THEME REGISTRATION COMMENT BLOCK
+   ========================================================================== */
+/*
+Theme Name: School Project Theme
+Author: Your Name
+Version: 1.0
+Description: My custom multi-page theme for school.
+*/
+
+/* ==========================================================================
+   GLOBAL INSTITUTIONAL THEME
+   ========================================================================== */
+body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.6;
+    background-color: #f4f6f8;
+    color: #2d3748;
+    margin: 0;
+    padding: 0;
+}
+
+/* ==========================================================================
+   HEADER & NAVIGATION BAR
+   ========================================================================== */
+header {
+    background-color: #0c2340; /* Deep Navy Blue */
+    padding: 25px 0;
+    border-bottom: 4px solid #d1a153; /* Amber Gold Accent Line */
+}
+
+.site-navigation {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+}
+
+.site-navigation a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: color 0.2s ease, transform 0.2s ease;
+    padding: 5px 15px;
+}
+
+.site-navigation a:hover {
+    color: #d1a153; /* Shifts text color to gold on hover */
+}
+
+/* ==========================================================================
+   HERO BANNER COMPONENT
+   ========================================================================== */
+.school-hero {
+    background: linear-gradient(rgba(12, 35, 64, 0.8), rgba(12, 35, 64, 0.8)), url('https://unsplash.com') no-repeat center center/cover;
+    height: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero-overlay h1 {
+    color: #ffffff;
+    font-size: 3.2rem;
+    margin: 0 0 10px 0;
+    font-weight: 700;
+    border: none;
+    padding: 0;
+}
+
+.hero-overlay p {
+    color: #e2e8f0;
+    font-size: 1.3rem;
+    margin: 0 0 25px 0;
+}
+
+.btn-primary {
+    background-color: #d1a153;
+    color: #0c2340 !important;
+    padding: 12px 25px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 4px;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    display: inline-block;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-primary:hover {
+    background-color: #e2b66a;
+    transform: scale(1.03); /* Subtle interactive zoom button action */
+}
+
+/* ==========================================================================
+   FEATURE CARD GRID WITH INTERACTIVE HOVER KINETICS
+   ========================================================================== */
+.school-features {
+    max-width: 1200px;
+    margin: -40px auto 40px auto; /* Pulls cards over the hero image area cleanly */
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.feature-card {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 6px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    text-align: center;
+    border-top: 4px solid #0c2340;
+    cursor: pointer;
+    
+    /* Smooth transitions for shadows and positioning profiles over 0.3s */
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), 
+                box-shadow 0.3s ease, 
+                border-color 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px); /* Shifts the card smoothly upward */
+    box-shadow: 0 12px 20px rgba(0,0,0,0.12); /* Deepens shadow for depth scale */
+    border-top-color: #d1a153; /* Changes top border line to matching gold color */
+}
+
+.feature-card .icon {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.feature-card h3 {
+    margin: 0 0 10px 0;
+    color: #0c2340;
+    font-size: 1.4rem;
+    transition: color 0.2s ease;
+}
+
+.feature-card:hover h3 {
+    color: #d1a153; /* Sub-headings switch color fields interactively */
+}
+
+/* ==========================================================================
+   MAIN TWO-COLUMN CONTAINER LAYOUT
+   ========================================================================== */
+.school-main-grid {
+    max-width: 1200px;
+    margin: 0 auto 60px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 40px;
+}
+
+.welcome-message {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 6px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.welcome-message h2 {
+    color: #0c2340;
+    margin-top: 0;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 10px;
+}
+
+.quick-notices {
+    background: #0c2340;
+    color: #ffffff;
+    padding: 30px;
+    border-radius: 6px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    height: fit-content;
+}
+
+.quick-notices h3 {
+    color: #d1a153;
+    margin-top: 0;
+    border-bottom: 1px solid #2d3748;
+    padding-bottom: 10px;
+}
+
+.quick-notices ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.quick-notices li {
+    padding: 12px 0;
+    border-bottom: 1px solid #1a365d;
+    font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   DYNAMIC COMPONENT INHERITANCE RULES
+   ========================================================================== */
+.site-content, .site-main-content, .news-feed {
+    max-width: 1200px;
+    margin: 40px auto;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 6px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+/* ==========================================================================
+   NEWS FEED CARD INTERFACES
+   ========================================================================== */
+.news-card {
+    background: #fcfcfc;
+    border-left: 4px solid #0c2340;
+    padding: 20px;
+    margin-bottom: 25px;
+    border-radius: 0 6px 6px 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+}
+
+.news-card h2 a {
+    color: #0c2340;
+    text-decoration: none;
+}
+
+.news-card h2 a:hover {
+    text-decoration: underline;
+    color: #d1a153;
+}
+
+/* ==========================================================================
+   FOOTER FRAMEWAY
+   ========================================================================== */
+footer {
+    background-color: #0c2340;
+    color: #a0aec0;
+    text-align: center;
+    padding: 25px 0;
+    border-top: 4px solid #d1a153;
+    font-size: 0.9rem;
+}
